@@ -1,0 +1,27 @@
+# 工作组语言（WGL）示例规程
+#
+# 每个 .wgl 是一份源规程；同名 .json 是分块（cases）与设备（devices）资料，
+# 结构与仓库根 fixtures/records.json 一致，可被 wg 编译器直接导入。
+#
+# 运行：
+#   node wg/lib/cli.mjs trace wg/examples/edge.wgl --device small --case edge
+# （CLI 目前按资料目录读取；独立源码可用 wg check，见 README。）
+
+group width 4
+view tmp [0:4] shared
+
+# 临近边缘：valid 之外的 lane 没有有效像素。
+# 旧规程在这里直接 exit，导致后面屏障只有部分 lane 到达。
+if lane < valid {
+  store tmp[lane] input[lane]
+} else {
+  exit
+}
+
+# 编译后：屏障被合法化为全组纯同步——lane 3 仍到达屏障，但不触碰任何共享槽。
+barrier all
+
+# 活跃 lane 归约读取；所有读都来自更早 phase 的写，跨 lane 可见。
+if lane < valid {
+  emit sum tmp[0:valid]
+}

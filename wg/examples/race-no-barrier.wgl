@@ -1,0 +1,12 @@
+# 反例：同 phase 跨 lane 写后读，缺少分隔屏障。
+# lane0 写 tmp[0]，lane1 在同一 phase 读 tmp[0]，两者之间没有屏障，
+# 读者可能看到尚未对全组可见的值。编译器应给出 E_RACE_RACE/E_RACE_RW 且不可编译。
+group width 4
+view tmp [0:4] shared
+
+if lane == 0 {
+  store tmp[0] input[0]
+}
+if lane == 1 {
+  emit tmp[0]
+}

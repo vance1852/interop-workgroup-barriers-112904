@@ -1,0 +1,16 @@
+# 两段式共享视图流水线：阶段一写 left/right，屏障建立可见性，阶段二归约后写 out，再次屏障，最后取走。
+# 演示多视图容量核算（4+4+4=12 槽，需要 large 设备）与两道屏障的相位可见性。
+group width 4
+view left [0:4] shared
+view right [0:4] shared
+view out [0:4] shared
+
+store left[lane] input[lane]
+store right[lane] input[lane]
+barrier all
+
+# 每个 lane 归约相邻两个视图的同槽值；跨 lane 读均来自 phase 0，屏障后可见。
+store out[lane] left[lane] + right[lane]
+barrier all
+
+emit out[lane]

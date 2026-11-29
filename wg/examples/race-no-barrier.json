@@ -1,0 +1,8 @@
+{
+  "devices": {
+    "small": { "group": 4, "sharedSlots": 4, "barriers": ["all"] }
+  },
+  "cases": [
+    { "id": "r", "valid": 4, "input": [9, 0, 0, 0] }
+  ]
+}

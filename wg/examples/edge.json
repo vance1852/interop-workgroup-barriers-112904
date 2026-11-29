@@ -1,0 +1,11 @@
+{
+  "devices": {
+    "small": { "group": 4, "sharedSlots": 4, "barriers": ["all"] },
+    "large": { "group": 8, "sharedSlots": 12, "barriers": ["all", "subgroup"] },
+    "locked": { "group": 4, "sharedSlots": 4, "barriers": ["all"], "capabilities": { "pureSync": false, "hoist": false, "predication": true } }
+  },
+  "cases": [
+    { "id": "edge", "valid": 3, "input": [1, 5, 7, null], "inactiveSlice": [3, 4] },
+    { "id": "full", "valid": 4, "input": [1, 5, 7, 2] }
+  ]
+}

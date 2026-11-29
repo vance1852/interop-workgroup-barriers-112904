@@ -1,0 +1,9 @@
+{
+  "devices": {
+    "large": { "group": 8, "sharedSlots": 12, "barriers": ["all", "subgroup"] }
+  },
+  "cases": [
+    { "id": "p4", "valid": 4, "input": [1, 2, 3, 4] },
+    { "id": "p2", "valid": 2, "input": [10, 20, null, null], "inactiveSlice": [2, 4] }
+  ]
+}

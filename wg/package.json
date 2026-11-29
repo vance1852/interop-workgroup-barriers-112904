@@ -1,0 +1,19 @@
+{
+  "name": "workgroup-lang",
+  "version": "0.1.0",
+  "description": "边端工作组小型语言、编译器与本地合成执行器",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "bin": {
+    "wg": "./lib/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.mjs'"
+  },
+  "license": "MIT"
+}

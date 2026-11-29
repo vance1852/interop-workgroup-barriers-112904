@@ -95,5 +95,17 @@
       "slot": 2,
       "phase": 1
     }
+  ],
+  "profileCases": [
+    {
+      "name": "many",
+      "valid": 5,
+      "scratchSlots": 6
+    },
+    {
+      "name": "edge",
+      "valid": 3,
+      "scratchSlots": 4
+    }
   ]
 }

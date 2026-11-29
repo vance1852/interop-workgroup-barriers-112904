@@ -1,0 +1,5 @@
+group width 4
+view tmp [0:4] shared
+if lane < valid { store tmp[lane] input[lane] } else { exit }
+barrier all
+if lane < valid { emit sum tmp[0:valid] }

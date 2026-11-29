@@ -1,0 +1,99 @@
+{
+  "cases": [
+    {
+      "id": "edge",
+      "valid": 3,
+      "input": [
+        1,
+        5,
+        7,
+        null
+      ],
+      "inactiveSlice": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "full",
+      "valid": 4,
+      "input": [
+        1,
+        5,
+        7,
+        2
+      ]
+    }
+  ],
+  "devices": {
+    "small": {
+      "group": 4,
+      "sharedSlots": 4,
+      "barriers": [
+        "all"
+      ]
+    },
+    "large": {
+      "group": 8,
+      "sharedSlots": 12,
+      "barriers": [
+        "all",
+        "subgroup"
+      ]
+    }
+  },
+  "traces": [
+    {
+      "case": "edge",
+      "barrier": 1,
+      "reach": [
+        0,
+        1,
+        2
+      ],
+      "state": "waiting"
+    },
+    {
+      "case": "edge",
+      "reads": [
+        {
+          "lane": 0,
+          "slot": 2,
+          "seenPhase": 0
+        }
+      ],
+      "state": "partial"
+    },
+    {
+      "case": "full",
+      "barrier": 1,
+      "reach": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "state": "passed"
+    }
+  ],
+  "memoryOps": [
+    {
+      "lane": 0,
+      "kind": "store",
+      "slot": 0,
+      "phase": 0
+    },
+    {
+      "lane": 2,
+      "kind": "store",
+      "slot": 2,
+      "phase": 0
+    },
+    {
+      "lane": 0,
+      "kind": "read",
+      "slot": 2,
+      "phase": 1
+    }
+  ]
+}
